@@ -1,0 +1,4 @@
+model,scheme,n_obs,patients,max_abs_diff_prob_qarray_vs_fullwindow_untruncated,max_abs_diff_prob_truncated50_vs_untruncated,mean_abs_diff_prob_truncated50_vs_untruncated
+tumor,moderate,80,300,1.000000082740371e-09,0.3688755991299402,0.0012819626750100216
+tumor,dense,240,300,1.000000082740371e-09,0.9894571961946237,0.031608835851382
+glucose,moderate,28,300,5.551115123125783e-16,4.163336342344337e-16,2.3404081558305943e-18

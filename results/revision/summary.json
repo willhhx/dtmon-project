@@ -1,0 +1,94 @@
+{
+  "calibration_flags": [
+    {
+      "model": "glucose",
+      "scheme": "sparse",
+      "variant": "BOCPD_h100",
+      "n_cond": 4
+    },
+    {
+      "model": "glucose",
+      "scheme": "sparse",
+      "variant": "BOCPD_h1000",
+      "n_cond": 4
+    },
+    {
+      "model": "glucose",
+      "scheme": "sparse",
+      "variant": "BOCPD_h250",
+      "n_cond": 4
+    },
+    {
+      "model": "glucose",
+      "scheme": "sparse",
+      "variant": "BOCPD_h50",
+      "n_cond": 4
+    },
+    {
+      "model": "glucose",
+      "scheme": "sparse",
+      "variant": "D7_bocpd",
+      "n_cond": 4
+    }
+  ],
+  "monitoring": [
+    {
+      "model": "glucose",
+      "scheme": "dense",
+      "n_monitored_median": 600,
+      "n_burnin_median": 72,
+      "horizon_monitored": 600.0
+    },
+    {
+      "model": "glucose",
+      "scheme": "moderate",
+      "n_monitored_median": 25,
+      "n_burnin_median": 3,
+      "horizon_monitored": 600.0
+    },
+    {
+      "model": "glucose",
+      "scheme": "realistic",
+      "n_monitored_median": 20,
+      "n_burnin_median": 3,
+      "horizon_monitored": 600.0
+    },
+    {
+      "model": "glucose",
+      "scheme": "sparse",
+      "n_monitored_median": 4,
+      "n_burnin_median": 0,
+      "horizon_monitored": 600.0
+    },
+    {
+      "model": "tumor",
+      "scheme": "dense",
+      "n_monitored_median": 200,
+      "n_burnin_median": 40,
+      "horizon_monitored": 200.0
+    },
+    {
+      "model": "tumor",
+      "scheme": "moderate",
+      "n_monitored_median": 67,
+      "n_burnin_median": 13,
+      "horizon_monitored": 200.0
+    },
+    {
+      "model": "tumor",
+      "scheme": "realistic",
+      "n_monitored_median": 46,
+      "n_burnin_median": 10,
+      "horizon_monitored": 200.0
+    },
+    {
+      "model": "tumor",
+      "scheme": "sparse",
+      "n_monitored_median": 29,
+      "n_burnin_median": 6,
+      "horizon_monitored": 200.0
+    }
+  ],
+  "brier_glucose": 0.14617429820924133,
+  "brier_tumor": 0.163633995261847
+}
