@@ -1,0 +1,10 @@
+detector,threshold,far,far_lo,far_hi,alpha,n_eval
+D4_cusum,calibrated on real calibration split,0.091,0.001031965146340685,0.2217095428198312,0.05,1000
+D6_sr,calibrated on real calibration split,0.078,0.005024622612562311,0.18255529021178246,0.05,1000
+D8_conformal,calibrated on real calibration split,0.081,0.010955902757130683,0.163977090649805,0.05,1000
+D9_multiscale,calibrated on real calibration split,0.134,0.02103998415993664,0.2739327173265384,0.05,1000
+B_default,calibrated on real calibration split,0.091,0.00899078466443736,0.21908442376102966,0.05,1000
+B_W5,calibrated on real calibration split,0.11,0.007048991179462266,0.24656948788726732,0.05,1000
+B_W10,calibrated on real calibration split,0.096,0.008022475386358079,0.22373678983799472,0.05,1000
+B_full,calibrated on real calibration split,0.109,0.010912158180103724,0.24158466639574405,0.05,1000
+D6_sr,nominal theory log(N/alpha) (T1),0.148,0.0,0.32238272761707276,0.05,1000

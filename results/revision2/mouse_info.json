@@ -1,0 +1,9 @@
+{
+  "n_patients": 20,
+  "k_burn": 5,
+  "median_obs": 10.0,
+  "n_splits": 100,
+  "clean_innov_sd": 1.149222069094905,
+  "n_boot": 2000,
+  "ci": "bootstrap over mice"
+}
