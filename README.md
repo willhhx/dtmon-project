@@ -65,6 +65,25 @@ python -m dtmon theory    --out results
 Note: `decide`/`diagnosis`/`figures` write into `<out>/analysis` and `<out>/figures`; use different `--out` values to keep
 results of different runs apart.
 
+## Reproducing the BMC Research Notes paper
+
+The second and third revisions use `dtmon/revision2.py` and `scripts/far_by_scheme.py`. All BOCPD windows are read
+from one untruncated filter pass per cohort. Run everything with `bash scripts/run_revision2.sh 4`, or step by step:
+
+| Command | Writes | Paper |
+|---|---|---|
+| `python3 -m dtmon.revision2 bench --n-jobs 4` | `results/revision2/bench/` (per condition) | input to `analyze` |
+| `python3 -m dtmon.revision2 analyze` | `results/revision2/overview*.csv`, `comparisons.csv`, `delay*.csv`, `far_curve.csv`, `reliability.csv`, `calibration_flags.csv`, `summary.json` | Table 1, Fig. 1, Tables S3 to S5, S7, S10, S11, Fig. S1, S2 |
+| `python3 -m dtmon.revision2 transfer` | `results/revision2/transfer_summary.csv` | Fig. 2, Table S12 |
+| `python3 -m dtmon.revision2 resid` | `results/revision2/residual_diagnostics.csv` | Table S8 |
+| `python3 -m dtmon.revision2 equiv` | `results/revision2/equivalence.csv` | Table S3a |
+| `python3 -m dtmon.revision2 mouse --csv data/tumor.csv --k-burn 5` | `results/revision2/mouse_*.csv` | Table S9 |
+| `python3 scripts/far_by_scheme.py --n-jobs 4` | `results/revision3/far_by_scheme.csv`, `results/revision3/far_raw/` | Table 1 (FAP column), Table S6 |
+
+`far_by_scheme.py` repeats only the calibration and unperturbed cohorts of `bench` (same seeds), so its false-alarm
+values equal those of `bench` and it runs in about 20 minutes on two cores. The mouse results depend slightly on the
+scipy version; the paper uses the run in `results/revision2/mouse_*`.
+
 ## Layout
 ```
 dtmon/models.py       ODE models, analytic Jacobians, failure injection (truth only; the twin never sees a failure)
@@ -84,7 +103,10 @@ dtmon/extra.py        transfer2 (FAR + power), burn-in curve, diagnosis baseline
 dtmon/realdata.py     semi-synthetic real-data validation (Gompertz twin + Kalman offset + injected failures)
 dtmon/figures_extra.py  figures for the above
 dtmon/cli_paper.py    CLI for the above
-scripts/              reproduce_paper.sh
+dtmon/newdet.py       added detectors (first revision)
+dtmon/revision.py     first-revision analyses
+dtmon/revision2.py    untruncated BOCPD window family and second-revision analyses
+scripts/              reproduce_paper.sh, run_revision.sh, run_revision2.sh, far_by_scheme.py
 docs/                 theory.md (proofs), hypotheses.md, literature_review.md
 literature/           lit_search.py, literature_matrix.csv (seeded, see caveats)
 tests/                unit tests
